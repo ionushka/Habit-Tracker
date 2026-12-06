@@ -1,10 +1,1 @@
-{
-  "name": "The Growth Project — 2027",
-  "short_name": "Growth 2027",
-  "description": "A daily personal growth and habit tracker for 2027.",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f4f5f0",
-  "theme_color": "#17251f",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
-}
+{"name":"The Growth Project 2027","short_name":"Growth 2027","description":"Personal growth, weekly planning and IB study management.","start_url":"./","display":"standalone","background_color":"#f3f4ed","theme_color":"#263a30","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

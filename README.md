@@ -1,30 +1,32 @@
-# The Growth Project 2027 — Version 2
+# The Growth Project 2027 — Version 3
 
-A responsive, installable static web app with a desktop sidebar and mobile navigation drawer.
+## Included
+- Rounded, responsive workspace with top navigation and always-visible Pomodoro timer.
+- Large monthly calendar. Double-click a day to add an event; click an event/day to edit/create; plus button adds an event.
+- IB study session logging and deadline tracking.
+- Subject actual/predicted grade records.
+- CAS experience and teacher feedback/grade records.
+- University shortlist with country, programme, tuition, living costs, IB requirements, scholarships and deadlines.
+- Editable/archivable habits.
+- Eight palettes, including dark Forest, Midnight, Burgundy, Mocha, Slate and Rosewood.
+- Local storage plus optional Supabase email authentication and cloud sync.
+- Import of basic Version 2 local data where available; export/import JSON backup.
 
-## Features
-- Today dashboard: editable daily habits, daily tasks, scheduled activities, daily study totals.
-- Schedule: recurring weekly activities for school, study, gym, kineto, sports, personal time and rest.
-- IB Study: six configured subjects (Biology HL, English HL, Economics HL, Spanish ab initio SL, Mathematics AA SL, Chemistry SL), study session logging, method/focus/understanding/outcome tracking, focus timer, topic confidence, deadlines, EE/TOK/CAS/IA milestones.
-- Progress: study time by subject and method, habit totals, monthly reflection.
-- Settings: Sage & Cream default theme plus Dusty Rose, Blue Academia and Monochrome; custom habits; JSON export/import.
-- Local browser storage and PWA offline cache.
+## Supabase setup
+The app is preconfigured with the project URL and publishable key you supplied. The publishable key is intended for browser use. Never put a Supabase secret/service-role key in this app.
+1. In Supabase SQL Editor, run `supabase-setup.sql`.
+2. In Authentication > URL Configuration, set Site URL and Redirect URL to your GitHub Pages URL.
+3. Enable Email provider. For password signup, verify the email if confirmation is enabled.
+4. Sign in in the app. It creates/loads your private cloud row automatically.
 
-## Publish/update on GitHub Pages
-This is a static site; no build process is needed. Replace the existing repository files with the files in this package, keeping them in the repository root:
-- `index.html`
-- `manifest.webmanifest`
-- `sw.js`
-- `icon.svg`
-- `README.md`
+## Important data migration note
+The app imports the older `growth-project-2027-v2` localStorage record when found in the same browser. It preserves compatible habits, daily check-ins, events, sessions and deadlines. Version 2 data stored in another browser/device cannot be read automatically; export its backup and import it in Version 3.
 
-Commit the changes to the `main` branch. GitHub Pages will redeploy automatically.
+## Publish
+Upload `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `supabase-setup.sql`, and `README.md` to the root of your GitHub Pages repository. Replace the existing files only after testing this V3 build. GitHub Pages serves the app; Supabase provides authentication and cloud storage.
 
-## Data storage caveat
-This version stores data in localStorage in the browser on the current device. It does not provide accounts, server backups, or cross-device sync. Export JSON backups regularly. If upgrading from v1, the app automatically attempts to migrate the old daily habit checkmarks and notes from this same browser. Other v1 data was not part of that version. Export any important v1 backup before replacing files.
-
-## Note on schedule
-Weekly activities are shown by weekday and time. The "One-time" option currently records the weekday as a schedule entry; it does not attach a specific calendar date. Use weekly recurring activities for now.
-
-## Privacy
-Data remains in the browser unless the user exports a backup. Do not enter sensitive personal information.
+## Notes
+- Calendar events are date-specific (not weekly recurring yet).
+- Grade tracker records actual and predicted values as entered; it does not calculate official IB predictions.
+- CAS is a personal progress/evidence tracker, not an official IB CAS approval system.
+- Supabase cloud syncing requires internet. Local changes are stored in the browser as a fallback.
